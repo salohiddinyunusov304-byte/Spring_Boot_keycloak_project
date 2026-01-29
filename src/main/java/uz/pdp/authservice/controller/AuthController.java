@@ -1,6 +1,7 @@
 package uz.pdp.authservice.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import uz.pdp.authservice.dto.RefreshRequest;
 import uz.pdp.authservice.dto.RefreshResponse;
@@ -11,13 +12,18 @@ import uz.pdp.authservice.service.AuthService;
 @RequestMapping("/auth")
 @RequiredArgsConstructor
 public class AuthController {
-
     private final AuthService authService;
+
+    @PostMapping("/register")
+    public TokenResponse register(@RequestParam String phone) {
+        return authService.register(phone);
+    }
 
     @PostMapping("/login")
     public TokenResponse login(@RequestParam String phone, @RequestParam String password) {
         return authService.login(phone, password);
     }
+
 
     @PostMapping("/refresh")
     public RefreshResponse refresh(@RequestBody RefreshRequest request) {
@@ -35,10 +41,5 @@ public class AuthController {
                 request.getPersonId(),
                 request.getUserId()
         );
-    }
-
-    @PostMapping("/register")
-    public TokenResponse register(@RequestParam String phone) {
-        return authService.register(phone);
     }
 }

@@ -19,14 +19,14 @@ public class AuthService {
 
     // Refresh token va qo‘shimcha paramlar bilan
     public TokenResponse refreshToken(String refreshToken, String clientId, Long personId, String userId) {
-        // Bu yerda faqat tokenlarni yangilash kerak
+        // clientId, personId, userId larga qiymat beriladi
         return keycloakClient.refreshToken(refreshToken);
     }
 
     // User yaratish va token olish
     public TokenResponse register(String phone) {
         keycloakClient.createUser(phone);
-        // default password 123456 bilan token olish
+        // default password 123456 deb qoygandim
         return keycloakClient.getToken(phone, "123456");
     }
 }
