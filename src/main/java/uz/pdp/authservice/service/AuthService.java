@@ -4,7 +4,10 @@ package uz.pdp.authservice.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import uz.pdp.authservice.client.KeycloakClient;
-import uz.pdp.authservice.dto.TokenResponse;
+import uz.pdp.authservice.service.dto.LoginCommand;
+import uz.pdp.authservice.service.dto.RefreshCommand;
+import uz.pdp.authservice.service.dto.RegisterCommand;
+import uz.pdp.authservice.service.dto.TokenDto;
 
 @Service
 @RequiredArgsConstructor
@@ -13,21 +16,22 @@ public class AuthService {
     private final KeycloakClient keycloakClient;
 
     // Phone orqali login
-    public TokenResponse login(String phone, String password) {
-        return keycloakClient.getToken(phone, password);
+    public TokenDto login(LoginCommand command) {
+        return keycloakClient.getToken(
+                command.getPhone(),
+                command.getPassword()
+        );
     }
 
-    // Refresh token va qo‘shimcha paramlar bilan
-    public TokenResponse refreshToken(String refreshToken, String clientId, Long personId, String userId) {
-        // clientId, personId, userId larga qiymat beriladi
-        return keycloakClient.refreshToken(refreshToken);
+    // Refresh va qo‘shimcha paramlar bilan
+    public TokenDto refresh(RefreshCommand command) {
+        return keycloakClient.refreshToken(command.getRefreshToken());
     }
 
     // User yaratish va token olish
-    public TokenResponse register(String phone) {
-        keycloakClient.createUser(phone);
-        // default password 123456 deb qoygandim
-        return keycloakClient.getToken(phone, "123456");
+    public TokenDto register(RegisterCommand command) {
+        keycloakClient.createUser(command.getPhone());
+        return keycloakClient.getToken(command.getPhone(), "123456");
     }
 }
 
